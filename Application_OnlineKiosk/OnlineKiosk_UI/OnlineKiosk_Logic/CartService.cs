@@ -9,7 +9,7 @@ using System.ComponentModel.Design;
 
 namespace OnlineKiosk_Logic
 {
-    public class CartService : ICartService
+    public class CartService
     {
         private const int MaxQuantity = 99; //ToDo: Make uppercase
         private readonly ICartRepository _cartRepository;
@@ -30,14 +30,14 @@ namespace OnlineKiosk_Logic
 
         public void IncreaseQuantity(int variantId, int quantity = 1)
         {
-            var doesItemExist = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
+            var ExistingItem = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
             // If the item already exists in the cart, increase its quantity, but do not exceed MaxQuantity
-            if (doesItemExist != null)
+            if (ExistingItem != null)
             {
-                var quantityToAdd = Math.Min(quantity, MaxQuantity - doesItemExist.Quantity);
+                var quantityToAdd = Math.Min(quantity, MaxQuantity - ExistingItem.Quantity);
                 if (quantityToAdd > 0)
                 {
-                    doesItemExist.IncreaseQuantity(quantityToAdd);
+                    ExistingItem.IncreaseQuantity(quantityToAdd);
                 }
             }
             else
@@ -61,11 +61,11 @@ namespace OnlineKiosk_Logic
 
         public bool DecreaseQuantity(int variantId, int quantity = 1)
         {
-            var doesItemExist = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
-            if (doesItemExist != null)
+            var ExistingItem = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
+            if (ExistingItem != null)
             {
-                doesItemExist.DecreaseQuantity(quantity);
-                if (!doesItemExist.needToRemove()) // Need to remove from cart if quantity is 0 or less
+                ExistingItem.DecreaseQuantity(quantity);
+                if (!ExistingItem.needToRemove()) // Need to remove from cart if quantity is 0 or less
                 {
                     // ToDo: Check if we need to save cart after cart change or SaveCart() should be called in the UI after all changes are made.
                     SaveCart();
@@ -81,11 +81,11 @@ namespace OnlineKiosk_Logic
 
         public void RemoveItem(int variantId)
         {
-            var doesItemExist = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
+            var ExistingItem = _cart.Items.FirstOrDefault(item => item.VariantId == variantId);
             // If the item exists in the cart, remove it
-            if (doesItemExist != null)
+            if (ExistingItem != null)
             {
-                _cart.Items.Remove(doesItemExist);
+                _cart.Items.Remove(ExistingItem);
                 // ToDo: Check if we need to save cart after cart change or SaveCart() should be called in the UI after all changes are made.
                 SaveCart();
             }

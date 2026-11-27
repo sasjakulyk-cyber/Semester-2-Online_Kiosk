@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace OnlineKiosk_Logic
 {
-    public class ProductsService : IProductService
+    public class ProductsService
     {
         private readonly IProductRepository _ProductRepository;
 

@@ -11,6 +11,6 @@ namespace OnlineKiosk_Logic.Interfaces
     {
         public int CompleteOrder(Cart cart);
         public ProductVariant? GetProductVariantById(int id);
-        public List<Product> GetProductsInCart(List<CartItem> cartItems);
+        public Dictionary<int, Product> GetProductsInCart(List<CartItem> cartItems);
     }
 }

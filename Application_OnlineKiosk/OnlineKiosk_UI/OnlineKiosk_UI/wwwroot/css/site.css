@@ -2,6 +2,14 @@ html {
   font-size: 14px;
 }
 
+.account-notice {
+    margin-bottom: 20px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
 @media (min-width: 768px) {
   html {
     font-size: 16px;
@@ -94,6 +102,105 @@ body {
     font-size: 26px;
 }
 
+/* Account forms */
+.account-page {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0 45px;
+}
+
+.account-card {
+    width: min(100%, 480px);
+    padding: 42px 45px;
+    border: 1px solid #e0e0e0;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+}
+
+.account-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.account-eyebrow {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.account-heading h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+
+.account-heading p:last-child {
+    margin: 0;
+    color: #666;
+}
+
+.account-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-field {
+    display: grid;
+    gap: 6px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #bdbdbd;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.form-field input:focus {
+    border-color: #555;
+    outline: 3px solid rgba(37, 140, 251, .2);
+}
+
+.account-submit {
+    margin-top: 6px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 24px;
+    background: #222;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.account-submit:hover {
+    background: #444;
+}
+
+.account-switch {
+    margin: 25px 0 0;
+    text-align: center;
+}
+
+.validation-summary,
+.field-validation {
+    color: #a32121;
+    font-size: .9rem;
+}
+
+.validation-summary ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
 
 /* Main layout */
 
@@ -102,6 +209,10 @@ body {
     grid-template-columns: 160px 1fr;
     gap: 30px;
 }
+
+    .account-card {
+        padding: 30px 22px;
+    }
 
 
 /* Categories */

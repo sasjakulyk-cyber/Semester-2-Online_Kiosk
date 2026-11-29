@@ -1,0 +1,44 @@
+﻿@page
+@model OnlineKiosk_UI.Pages.LoginModel
+@{
+	ViewData["Title"] = "Sign in";
+}
+
+<main class="account-page">
+	<section class="account-card" aria-labelledby="login-title">
+		<div class="account-heading">
+			<p class="account-eyebrow">Welcome back</p>
+			<h1 id="login-title">Sign in to your account</h1>
+			<p>Access your orders and complete your kiosk purchase.</p>
+		</div>
+
+		@if (ViewData["RegistrationMessage"] is string registrationMessage)
+		{
+			<div class="account-notice" role="status">@registrationMessage</div>
+		}
+
+		<form method="post" class="account-form">
+			<div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
+
+			<div class="form-field">
+				<label asp-for="Input.Email"></label>
+				<input asp-for="Input.Email" autocomplete="email" autofocus />
+				<span asp-validation-for="Input.Email" class="field-validation"></span>
+			</div>
+
+			<div class="form-field">
+				<label asp-for="Input.Password"></label>
+				<input asp-for="Input.Password" autocomplete="current-password" />
+				<span asp-validation-for="Input.Password" class="field-validation"></span>
+			</div>
+
+			<button type="submit" class="account-submit">Sign in</button>
+		</form>
+
+		<p class="account-switch">Don't have an account? <a asp-page="/Registration">Create one</a></p>
+	</section>
+</main>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

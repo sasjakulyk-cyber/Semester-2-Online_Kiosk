@@ -14,6 +14,8 @@ namespace OnlineKiosk_UI
             // Add services to the container.
             builder.Services.AddRazorPages();
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<UserService>();
             builder.Services.AddScoped<ICartStorage, SessionCartStorage>();
             builder.Services.AddScoped<ICartRepository, CartRepository>();
             builder.Services.AddHttpContextAccessor();

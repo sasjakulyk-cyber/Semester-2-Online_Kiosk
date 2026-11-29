@@ -24,7 +24,7 @@ namespace OnlineKiosk_Logic
             _cart = new Cart(_cartStorage.GetCart());
             if (_cart.Items.Any())
             {
-                _products = _cartRepository.GetProductsInCart(_cart.Items).ToDictionary(p => p.Variants[0].VariantId, p => p);
+                _products = _cartRepository.GetProductsInCart(_cart.Items);
             }
         }
 

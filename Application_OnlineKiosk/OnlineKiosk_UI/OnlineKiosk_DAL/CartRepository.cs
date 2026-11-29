@@ -25,14 +25,17 @@ namespace OnlineKiosk_DAL
             _logger = logger;
         }
 
+
+        // Implementation for storing cart
         public int CompleteOrder(Cart cart)
         {
             int cartId = 0;
+            var products = GetProductsInCart(cart.Items);
+
             using (var connection = new SqlConnection(_connectionString))
             {
                 try
                 {
-                    // Implementation for storing cart
                     connection.Open();
                 }
                 catch (SqlException ex)
@@ -44,18 +47,19 @@ namespace OnlineKiosk_DAL
                 var transaction = connection.BeginTransaction();
 
                 // ToDo: Extend Cart in DB with subtotal and Total Price for integrity verification and performance improvement.
-                // Prevent cases where the price of a product is changed after the cart is created and before the order is placed.
-                // This will ensure that the price of the product at the time of adding to the cart is preserved.
-                // ToDo: Extend CartItem in DB with price for integrity verification and performance improvement.
                 try
                 {
                     // Insert cart into the database
-                    var insertCartQuery = "INSERT INTO [dbo].[Cart] (c  reated_at) VALUES (CURRENT_TIMESTAMP()); SELECT SCOPE_IDENTITY();";
-                    using var command = new SqlCommand(insertCartQuery, connection);
+                    var insertCartQuery = "INSERT INTO [dbo].[CustomerOrder] (created_at, Usersid) VALUES (@createdAt, @UserId); SELECT SCOPE_IDENTITY();";
+                    using var command = new SqlCommand(insertCartQuery, connection, transaction);
+                    command.Parameters.AddWithValue("@createdAt", DateTime.Now);
+                    command.Parameters.AddWithValue("@UserId", 4); // ToDo: Placeholder for user ID, replace with actual user ID when implementing authentication
                     cartId = Convert.ToInt32(command.ExecuteScalar());
 
-                    var insertCartItemQuery = "INSERT INTO [dbo].[CartItem] (CartId, ProductVariantId, quantity) VALUES (@CartId, @ProductVariantId, @Quantity)";
-                    using var itemCommand = new SqlCommand(insertCartItemQuery, connection);
+                    var insertCartItemQuery = "INSERT INTO [dbo].[OrderItem] " +
+                        "(CustomerOrderId, ProductVariantId, quantity, productTitle, variantDescription, variantPrice) " +
+                        "VALUES (@CartId, @ProductVariantId, @Quantity, @ProductTitle, @VariantDescription, @VariantPrice)";
+                    using var itemCommand = new SqlCommand(insertCartItemQuery, connection, transaction);
                     // ToDo: Find batch insert syntax for inserting multiple rows in one query to improve performance
                     foreach (var item in cart.Items)
                     {
@@ -63,6 +67,9 @@ namespace OnlineKiosk_DAL
                         itemCommand.Parameters.AddWithValue("@CartId", cartId);
                         itemCommand.Parameters.AddWithValue("@ProductVariantId", item.VariantId);
                         itemCommand.Parameters.AddWithValue("@Quantity", item.Quantity);
+                        itemCommand.Parameters.AddWithValue("@ProductTitle", products[item.VariantId].Name);
+                        itemCommand.Parameters.AddWithValue("@VariantDescription", products[item.VariantId].Variants[0].Description);
+                        itemCommand.Parameters.AddWithValue("@VariantPrice", products[item.VariantId].Variants[0].Price);
                         itemCommand.ExecuteNonQuery();
                     }
                     transaction.Commit();
@@ -113,7 +120,8 @@ namespace OnlineKiosk_DAL
             return productVariant;
         }
 
-        public List<Product> GetProductsInCart(List<CartItem> cartItems)
+        //Retrieve all products in the cart based on the list of CartItems
+        public Dictionary<int, Product> GetProductsInCart(List<CartItem> cartItems)
         {
             var products = new List<Product>();
 
@@ -154,7 +162,7 @@ namespace OnlineKiosk_DAL
                     throw new Exception("An error occurred while retrieving the products in the cart.", ex);
                 }
             }
-            return products;
+            return products.ToDictionary(p => p.Variants[0].VariantId, p => p);
         }
     }
 }

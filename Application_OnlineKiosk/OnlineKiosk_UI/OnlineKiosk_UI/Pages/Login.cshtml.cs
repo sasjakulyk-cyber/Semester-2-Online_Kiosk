@@ -41,7 +41,7 @@ namespace OnlineKiosk_UI.Pages
             {
                 ModelState.AddModelError(string.Empty, ex.Message == "Invalid email or password."
                     ? ex.Message
-                    : ex.Message);//"Unable to sign in right now. Please try again.");
+                    :"Unable to sign in right now. Please try again.");
                 return Page();
             }
         }

@@ -34,7 +34,7 @@
 
 	    @foreach (var product in Model.Products)
         {
-            <form method="get" asp-page="/DetailsPage" asp-route-id="@product.Product.ProductId">
+                <form method="get" asp-page="/DetailsPage" asp-route-id="@product.ProductId">
                 <article class="product-card"
                          onclick="this.closest('form').submit()"
                          onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); this.closest('form').submit(); }">
@@ -47,7 +47,7 @@
 
                     <div class="product-info">
                         <div>
-                            <h2 class="product-name">@product.Product.Name</h2>
+                            <h2 class="product-name">@product.Name</h2>
 							<!-- Display the default variant -->
                             <p class="product-price">€ @product.DefaultPrice()</p>
                             <p class="product-vdescr">@product.DefaultVariantDescription()</p>

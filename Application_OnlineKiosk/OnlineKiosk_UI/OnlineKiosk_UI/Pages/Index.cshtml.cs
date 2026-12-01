@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using OnlineKiosk_Logic.Interfaces;
 using OnlineKiosk_Logic.Data;
-using OnlineKiosk_Logic.Models;
 using OnlineKiosk_Logic;
 
 namespace OnlineKiosk_UI.Pages
@@ -16,7 +15,7 @@ namespace OnlineKiosk_UI.Pages
         public int? ActiveCategoryId { get; set; }
 
         public List<Category> Categories { get; set; } = new List<Category>();
-        public List<ProductModel> Products { get; set; } = new List<ProductModel>();
+        public List<Product> Products { get; set; } = new List<Product>();
 
         public IndexModel(ILogger<IndexModel> logger, IProductRepository productRepository)
         {
@@ -53,7 +52,7 @@ namespace OnlineKiosk_UI.Pages
 
                 Categories.FirstOrDefault(c => c.CategoryId == ActiveCategoryId, Categories[0]).IsActive = true;
 
-                Products = _productService.GetProductsByCategory(ActiveCategoryId.Value).Select(p => new ProductModel(p)).ToList();
+                Products = _productService.GetProductsByCategory(ActiveCategoryId.Value);
             }
             else
             {

@@ -35,6 +35,22 @@
             Variants.Add(variant);
         }
 
+        public ProductVariant? GetDefaultVariant()
+        {
+            return Variants.OrderBy(v => v.Price).FirstOrDefault();
+        }
+
+        public string DefaultPrice()
+        {
+            return GetDefaultVariant()?.Price.ToString("0.00") ?? "0.00";
+        }
+
+        public string DefaultVariantDescription()
+        {
+            return GetDefaultVariant()?.Description ?? string.Empty;
+        }
+
         //ToDo: Add functions to access a sigle variant ( product.Variants[0] to become product.Variant() with verification of a single variant item)
+
     }
 }

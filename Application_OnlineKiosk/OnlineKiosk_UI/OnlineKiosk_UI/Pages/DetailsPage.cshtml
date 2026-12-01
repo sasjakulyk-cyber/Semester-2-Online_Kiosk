@@ -39,12 +39,12 @@
 
             <div class="detail-information">
                 <h1>
-                    @Model.ProductInfo.Product.Name /
+                    @Model.ProductInfo.Name /
                     €@Model.ProductInfo.DefaultPrice()
                 </h1>
 
                 <p class="detail-description">
-                    @Model.ProductInfo.Product.Description
+                    @Model.ProductInfo.Description
                 </p>
 
                 <div class="allergens">
@@ -58,7 +58,7 @@
 
         <!-- Variants -->
         <div class="variant-grid">
-        @foreach (var variant in Model.ProductInfo.Product.Variants)
+        @foreach (var variant in Model.ProductInfo.Variants)
         {
             <div type="button" id="variant-@variant.VariantId"
                     onclick="selectVariant('@variant.VariantId')" 

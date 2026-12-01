@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using OnlineKiosk_Logic.Interfaces;
 using OnlineKiosk_Logic.Data;
-using OnlineKiosk_Logic.Models;
 using OnlineKiosk_Logic;
 
 namespace OnlineKiosk_UI.Pages
@@ -14,7 +13,7 @@ namespace OnlineKiosk_UI.Pages
         private readonly CartService _cartService;
 
         public List<Category> Categories { get; set; } = new List<Category>();
-        public ProductModel ProductInfo { get; set; }
+        public Product ProductInfo { get; set; } = null!;
 
         public DetailsPageModel(ILogger<DetailsPageModel> logger, IProductRepository productRepository, ICartRepository cartRepository, ICartStorage cartStorage)
         {
@@ -29,7 +28,7 @@ namespace OnlineKiosk_UI.Pages
             var product = _productservice.GetProductDetailsByProductId(id);
             if (product != null)
             {
-                ProductInfo = new ProductModel(product);
+                ProductInfo = product;
             }
             else
             {

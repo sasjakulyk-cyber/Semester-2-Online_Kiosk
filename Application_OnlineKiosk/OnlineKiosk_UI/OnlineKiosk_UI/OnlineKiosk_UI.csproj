@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\OnlineKiosk_DAL\OnlineKiosk_DAL.csproj" />
     <ProjectReference Include="..\OnlineKiosk_Logic\OnlineKiosk_Logic.csproj" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
   </ItemGroup>
 
 </Project>

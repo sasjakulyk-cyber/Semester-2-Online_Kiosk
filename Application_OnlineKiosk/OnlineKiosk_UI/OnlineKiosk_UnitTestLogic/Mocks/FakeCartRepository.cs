@@ -7,7 +7,7 @@ namespace OnlineKiosk_UnitTestLogic.Mocks
     {
         public ProductVariant? VariantToReturn { get; set; }
         public Dictionary<int, ProductVariant> Variants { get; } = new();
-        public int CompleteOrder(Cart cart) => 1;
+        public int CompleteOrder(Cart cart, int? userId) => 1;
         public ProductVariant? GetProductVariantById(int id) =>
             //if (Variants.TryGetValue(id, out var variant))
             //{

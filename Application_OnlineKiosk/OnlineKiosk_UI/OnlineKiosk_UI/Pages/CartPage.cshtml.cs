@@ -72,7 +72,8 @@ namespace OnlineKiosk_UI.Pages
                 return RedirectToPage();
             }
 
-            _cartService.CompleteOrder();
+            var userId = HttpContext.Session.GetInt32("UserId");
+            _cartService.CompleteOrder(userId);
 
             return RedirectToPage();
         }

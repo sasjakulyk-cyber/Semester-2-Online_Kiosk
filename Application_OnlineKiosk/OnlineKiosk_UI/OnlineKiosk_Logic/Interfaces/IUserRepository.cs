@@ -11,6 +11,6 @@ namespace OnlineKiosk_Logic.Interfaces
     {
         public void Register(User user);
         public bool ExistsByEmail(string email);
-        public User? Login(string email, string password);
+        public User? Login(string email);
     }
 }

@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using OnlineKiosk_Logic.Data;
 using OnlineKiosk_Logic.Interfaces;
+using OnlineKiosk_Logic.Security;
 
 namespace OnlineKiosk_Logic
 {
@@ -24,15 +25,15 @@ namespace OnlineKiosk_Logic
                 throw new Exception("E-mailaddress is already in use.");
             }
 
-            User User = new User(name, email, password);
+            User User = new User(name, email, PasswordHasher.Hash(password));
             _userRepository.Register(User);
         }
 
         public User? Login(string email, string password)
         {
-            var user = _userRepository.Login(email, password);
+            var user = _userRepository.Login(email);
 
-            if (user == null)
+            if (user == null || !PasswordHasher.Verify(password, user.Password))
             {
                 throw new Exception("Invalid email or password.");
             }

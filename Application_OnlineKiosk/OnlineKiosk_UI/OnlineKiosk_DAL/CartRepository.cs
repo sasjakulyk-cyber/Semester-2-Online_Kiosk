@@ -27,7 +27,7 @@ namespace OnlineKiosk_DAL
 
 
         // Implementation for storing cart
-        public int CompleteOrder(Cart cart)
+        public int CompleteOrder(Cart cart, int? userId)
         {
             int cartId = 0;
             var products = GetProductsInCart(cart.Items);
@@ -53,7 +53,8 @@ namespace OnlineKiosk_DAL
                     var insertCartQuery = "INSERT INTO [dbo].[CustomerOrder] (created_at, Usersid) VALUES (@createdAt, @UserId); SELECT SCOPE_IDENTITY();";
                     using var command = new SqlCommand(insertCartQuery, connection, transaction);
                     command.Parameters.AddWithValue("@createdAt", DateTime.Now);
-                    command.Parameters.AddWithValue("@UserId", 4); // ToDo: Placeholder for user ID, replace with actual user ID when implementing authentication
+                    var userIdParameter = command.Parameters.Add("@UserId", SqlDbType.Int);
+                    userIdParameter.Value = userId.HasValue ? userId.Value : DBNull.Value;
                     cartId = Convert.ToInt32(command.ExecuteScalar());
 
                     var insertCartItemQuery = "INSERT INTO [dbo].[OrderItem] " +

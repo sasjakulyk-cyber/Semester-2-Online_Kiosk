@@ -35,6 +35,8 @@ namespace OnlineKiosk_UI.Pages
             {
                 var user = _userService.Login(Input.Email.Trim(), Input.Password);
                 HttpContext.Session.SetObject("LoggedInUser", user);
+                HttpContext.Session.SetInt32("UserId", user.Id);
+                HttpContext.Session.SetString("UserName", user.Name);
                 return RedirectToPage("/Index");
             }
             catch (Exception ex)
@@ -44,6 +46,15 @@ namespace OnlineKiosk_UI.Pages
                     :"Unable to sign in right now. Please try again.");
                 return Page();
             }
+        }
+
+        public IActionResult OnPostLogout()
+        {
+            HttpContext.Session.Remove("LoggedInUser");
+            HttpContext.Session.Remove("UserId");
+            HttpContext.Session.Remove("UserName");
+
+            return RedirectToPage("/Login");
         }
 
         public class LoginInput

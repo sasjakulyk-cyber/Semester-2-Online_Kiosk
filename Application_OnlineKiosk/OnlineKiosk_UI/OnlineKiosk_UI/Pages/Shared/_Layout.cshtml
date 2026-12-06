@@ -17,9 +17,21 @@
             </a>
 
         <div class="topbar-actions">
-            <a class="pill-button" asp-page="/Login">
-                Sign in
-            </a>
+            @if (Context.Session.GetInt32("UserId").HasValue)
+            {
+                <span class="signed-in-label">
+                    Signed in as @Context.Session.GetString("UserName")
+                </span>
+                <form method="post" asp-page="/Login" asp-page-handler="Logout" class="logout-form">
+                    <button type="submit" class="pill-button">Sign out</button>
+                </form>
+            }
+            else
+            {
+                <a class="pill-button" asp-page="/Login">
+                    Sign in
+                </a>
+            }
 
             <a class="pill-button cart-button" asp-page="/CartPage">
                 <span>Your cart</span>

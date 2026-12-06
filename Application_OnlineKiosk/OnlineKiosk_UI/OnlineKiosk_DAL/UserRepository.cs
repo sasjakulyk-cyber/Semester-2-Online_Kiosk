@@ -65,17 +65,16 @@ namespace OnlineKiosk_DAL
             }
         }
 
-        public User? Login(string email, string password)
+        public User? Login(string email)
         {
             try
             {
                 using var connection = new SqlConnection(_connectionString);
                 connection.Open();
 
-                var query = "SELECT * FROM [dbo].[Users] WHERE email = @email AND passwordHash = @passwordHash";
+                var query = "SELECT * FROM [dbo].[Users] WHERE email = @email";
                 using var command = new SqlCommand(query, connection);
                 command.Parameters.AddWithValue("@email", email);
-                command.Parameters.AddWithValue("@passwordHash", password);
 
                 using var reader = command.ExecuteReader();
                 if (reader.Read())

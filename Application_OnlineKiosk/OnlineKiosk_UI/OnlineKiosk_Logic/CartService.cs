@@ -100,9 +100,9 @@ namespace OnlineKiosk_Logic
             _cartStorage.SaveCart(_cart.Items);
         }
 
-        public void CompleteOrder()
+        public void CompleteOrder(int? userId)
         {
-            _cartRepository.CompleteOrder(_cart);
+            _cartRepository.CompleteOrder(_cart, userId);
             _cartStorage.ClearCart();
         }
 

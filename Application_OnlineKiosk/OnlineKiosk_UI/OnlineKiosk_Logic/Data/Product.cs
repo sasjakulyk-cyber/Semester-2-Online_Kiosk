@@ -7,7 +7,7 @@
         public string Description { get; private set; }
         public string ImageURL { get; private set; }
         public List<string> Allergens { get; private set; }
-        // ToDo: make variant a part of product without list
+        // ToDo: make variant a part of product without list(on some places I need to access a single variant)
         public List<ProductVariant> Variants { get; private set; }
 
         public Product(int productId)

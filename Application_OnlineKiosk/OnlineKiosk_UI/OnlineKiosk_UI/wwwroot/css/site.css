@@ -2,6 +2,15 @@ html {
   font-size: 14px;
 }
 
+.logout-form {
+    margin: 0;
+}
+
+.signed-in-label {
+    color: #555;
+    font-size: 15px;
+}
+
 .account-notice {
     margin-bottom: 20px;
     padding: 11px 14px;

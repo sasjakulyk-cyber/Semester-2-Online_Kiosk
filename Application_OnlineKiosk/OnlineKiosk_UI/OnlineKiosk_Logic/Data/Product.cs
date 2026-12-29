@@ -1,4 +1,6 @@
-﻿namespace OnlineKiosk_Logic.Data
+﻿using OnlineKiosk_Logic.Interfaces;
+
+namespace OnlineKiosk_Logic.Data
 {
     public class Product
     {
@@ -9,6 +11,7 @@
         public List<string> Allergens { get; private set; }
         // ToDo: make variant a part of product without list(on some places I need to access a single variant)
         public List<ProductVariant> Variants { get; private set; }
+        public IDiscountCalc? DiscountCalculator { get; private set; } // Optional discount calculator for the product
 
         public Product(int productId)
         {
@@ -18,6 +21,7 @@
             ImageURL = "";
             Allergens = new List<string>();
             Variants = new List<ProductVariant>();
+            DiscountCalculator = null; // No discount calculator by default
         }
 
         public Product(int productId, string name, string description, string imageURL)
@@ -28,11 +32,17 @@
             ImageURL = imageURL;
             Allergens = new List<string>();
             Variants = new List<ProductVariant>();
+            DiscountCalculator = null; // No discount calculator by default
         }
         public void AddVariant(int variantId, string description, decimal price)
         {
             var variant = new ProductVariant(variantId, description, price, this);
             Variants.Add(variant);
+        }
+
+        public void SetDiscountCalculator(IDiscountCalc discountCalculator)
+        {
+            DiscountCalculator = discountCalculator;
         }
 
         public ProductVariant? GetDefaultVariant()

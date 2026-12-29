@@ -14,12 +14,14 @@ namespace OnlineKiosk_DAL
     {
         private readonly ILogger<ProductRepository> _logger;
         private readonly string _connectionString;
+        private readonly DiscountRepository _discountRepository;
 
-        public ProductRepository(IConfiguration configuration, ILogger<ProductRepository> logger)
+        public ProductRepository(IConfiguration configuration, ILogger<ProductRepository> logger, ILoggerFactory loggerFactory)
         {
             _connectionString = configuration.GetConnectionString("DefaultConnection")
                 ?? throw new ArgumentNullException(nameof(configuration), "Connection string is missing in configuration.");
             _logger = logger;
+            _discountRepository = new DiscountRepository(configuration, loggerFactory.CreateLogger<DiscountRepository>());
         }
 
         // Implement methods to interact with the database, e.g., GetProducts, AddProduct, etc.
@@ -97,6 +99,13 @@ namespace OnlineKiosk_DAL
                 _logger.LogError(ex, ex.Message);
                 throw new Exception("An error occurred while retrieving products from the database.", ex);
             }
+
+            var discounts = _discountRepository.GetProductListDiscounts(products.Select(p => p.ProductId).ToList());
+            foreach (var product in products)
+            {
+                if (discounts.TryGetValue(product.ProductId, out var discount))
+                    product.SetDiscountCalculator(discount);
+            }
             return products;
         }
 
@@ -142,7 +151,15 @@ namespace OnlineKiosk_DAL
                 _logger.LogError(ex, ex.Message);
                 throw new Exception($"An error occurred while retrieving product details for product ID {productId} from the database.", ex);
             }
-            //product.AddAllergens(GetProductAllergensByProductId(productId))
+            //ToDO: product.AddAllergens(GetProductAllergensByProductId(productId))
+
+            if (product != null)
+            {
+                var discount = _discountRepository.GetProductDiscountByProductId(productId);
+                if (discount != null)
+                    product.SetDiscountCalculator(discount);
+            }
+
             return product;
         }
     }
